@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".48" stop-color="#cbd5df"/>
+      <stop offset="1" stop-color="#7b8b9d"/>
+    </linearGradient>
+    <linearGradient id="water" x1=".1" y1=".1" x2=".9" y2=".95">
+      <stop offset="0" stop-color="#49d0ff"/>
+      <stop offset=".52" stop-color="#078de9"/>
+      <stop offset="1" stop-color="#0644a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#061326"/>
+  <path d="M9 14h12l11 17 11-17h12L32 53z" fill="url(#metal)"/>
+  <path d="M32 22c-4.8 7-8.4 11.1-8.4 16.1a8.4 8.4 0 0 0 16.8 0C40.4 33.1 36.8 29 32 22z" fill="url(#water)" stroke="#52c9ff" stroke-width="1.2"/>
+</svg>
