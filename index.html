@@ -23,7 +23,7 @@
     /* Services */
     .services-section{background:#071426;color:#fff;position:relative;overflow:hidden}.services-section:before{content:"";position:absolute;width:650px;height:650px;border-radius:50%;right:-240px;top:-250px;background:radial-gradient(circle,rgba(0,137,238,.17),transparent 68%);pointer-events:none}.services-section .section-heading{position:relative}.services-section .section-heading p{color:#aab9ca}.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}.service-card{position:relative;min-height:285px;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:27px 24px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));overflow:hidden;transition:transform .3s,border-color .3s,background .3s}.service-card:hover{transform:translateY(-8px);border-color:rgba(34,185,255,.6);background:linear-gradient(145deg,rgba(0,137,238,.2),rgba(255,255,255,.035))}.service-number{font-size:11px;letter-spacing:.16em;color:#5abfff;font-weight:800}.service-symbol{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin:35px 0 24px;background:rgba(4,146,240,.13);color:#2cb9ff}.service-symbol svg{width:25px;height:25px}.service-card h3{font:700 18px Manrope,sans-serif;margin:0 0 10px;letter-spacing:-.03em}.service-card p{color:#a8b8c9;font-size:12px;line-height:1.7;margin:0}.service-card:after{content:"";position:absolute;width:100px;height:100px;border:1px solid rgba(36,177,255,.12);border-radius:50%;right:-47px;top:-47px}
     /* Work */
-    .work-head{display:flex;align-items:end;justify-content:space-between;gap:25px}.work-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:190px;gap:15px}.work-item{position:relative;overflow:hidden;border-radius:18px;background:#dce6ee;grid-column:span 4;cursor:pointer;isolation:isolate}.work-item:nth-child(1),.work-item:nth-child(6){grid-column:span 6;grid-row:span 2}.work-item:nth-child(4){grid-column:span 6}.work-item img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}.work-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(3,13,25,.75));opacity:.8;transition:opacity .3s}.work-item:hover img{transform:scale(1.07);filter:saturate(1.12)}.work-label{position:absolute;z-index:2;left:20px;bottom:18px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:9px}.work-label:before{content:"";width:18px;height:2px;background:#1bb8ff}.work-more{margin-top:30px;display:flex;justify-content:center}.work-more p{color:var(--muted);font-size:12px}
+    .work-head{display:flex;align-items:end;justify-content:space-between;gap:25px}.work-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:190px;gap:15px}.work-item{position:relative;overflow:hidden;border-radius:18px;background:#dce6ee;grid-column:span 4;cursor:pointer;isolation:isolate}.work-item:nth-child(1),.work-item:nth-child(6){grid-column:span 6;grid-row:span 2}.work-item:nth-child(4){grid-column:span 6}.work-item img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}.work-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(3,13,25,.75));opacity:.8;transition:opacity .3s}.work-item:hover img{transform:scale(1.07);filter:saturate(1.12)}.work-label{position:absolute;z-index:2;left:20px;bottom:18px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:9px}.work-label:before{content:"";width:18px;height:2px;background:#1bb8ff}.work-more{margin-top:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px}.work-more p{color:var(--muted);font-size:12px;margin:0}.work-more button[hidden]{display:none}
     /* Approach */
     .approach{background:#eaf2f8}.approach-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}.approach-copy{position:sticky;top:120px}.approach-copy h2{font:800 clamp(36px,4.5vw,54px)/1.04 Manrope,sans-serif;letter-spacing:-.06em;margin:16px 0}.approach-copy p{color:var(--muted);line-height:1.8;font-size:14px}.steps{display:grid;gap:12px}.step{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:27px 30px;background:#fff;border:1px solid #e1eaf2;border-radius:18px;transition:transform .3s,box-shadow .3s}.step:hover{transform:translateX(7px);box-shadow:0 16px 40px rgba(9,27,48,.08)}.step-no{width:48px;height:48px;background:#e9f6ff;color:#0789ee;border-radius:14px;display:grid;place-items:center;font:800 15px Manrope}.step h3{font:700 17px Manrope;margin:2px 0 8px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
     /* CTA */
@@ -116,7 +116,7 @@
       <div class="container">
         <div class="work-head section-heading reveal"><div><span class="eyebrow">A look at the work</span><h2>Real work. Real places.</h2><p>A selection of project and on-site photographs shared by Vicmol Experts CC.</p></div><a class="btn btn-dark" href="#contact">Discuss your project <span class="arrow">↗</span></a></div>
         <div class="work-grid" id="workGrid" aria-label="Vicmol Experts project gallery"></div>
-        <div class="work-more reveal"><p>Select any image to view it larger.</p></div>
+        <div class="work-more reveal"><p id="galleryCount">Loading project photographs…</p><button class="btn btn-dark" type="button" id="loadMoreWork">Load more photos <span class="arrow">↓</span></button></div>
       </div>
     </section>
 
@@ -281,23 +281,41 @@
     startSlideshow();
 
     const gallery = document.getElementById("workGrid");
-    photos.slice(5, 17).forEach((src, index) => {
-      const button = document.createElement("button");
-      button.className = "work-item reveal" + (index % 4 === 1 ? " delay-1" : "");
-      button.type = "button";
-      button.setAttribute("aria-label", "View project photograph " + (index + 1));
-      const image = document.createElement("img");
-      image.src = src;
-      image.alt = "Vicmol Experts plumbing project photograph " + (index + 1);
-      image.loading = "lazy";
-      image.decoding = "async";
-      const label = document.createElement("span");
-      label.className = "work-label";
-      label.textContent = "Project gallery";
-      button.append(image, label);
-      button.addEventListener("click", () => openLightbox(src));
-      gallery.appendChild(button);
-    });
+    const galleryPhotos = photos.slice(5);
+    const galleryBatchSize = 12;
+    let galleryIndex = 0;
+    let revealObserver;
+
+    function appendGalleryBatch() {
+      const batch = galleryPhotos.slice(galleryIndex, galleryIndex + galleryBatchSize);
+      batch.forEach((src, localIndex) => {
+        const index = galleryIndex + localIndex;
+        const button = document.createElement("button");
+        button.className = "work-item reveal" + (index % 4 === 1 ? " delay-1" : "");
+        button.type = "button";
+        button.setAttribute("aria-label", "View project photograph " + (index + 1));
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = "Vicmol Experts plumbing project photograph " + (index + 1);
+        image.loading = "lazy";
+        image.decoding = "async";
+        const label = document.createElement("span");
+        label.className = "work-label";
+        label.textContent = "Project gallery";
+        button.append(image, label);
+        button.addEventListener("click", () => openLightbox(src));
+        gallery.appendChild(button);
+      });
+      galleryIndex += batch.length;
+      document.getElementById("galleryCount").textContent =
+        "Showing " + galleryIndex + " of " + galleryPhotos.length + " project photographs";
+      document.getElementById("loadMoreWork").hidden = galleryIndex >= galleryPhotos.length;
+      if (revealObserver) {
+        gallery.querySelectorAll(".reveal:not(.visible)").forEach(el => revealObserver.observe(el));
+      }
+    }
+    appendGalleryBatch();
+    document.getElementById("loadMoreWork").addEventListener("click", appendGalleryBatch);
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightboxImage");
@@ -333,7 +351,7 @@
       menuToggle.textContent = "☰";
     }));
 
-    const revealObserver = new IntersectionObserver(entries => {
+    revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
